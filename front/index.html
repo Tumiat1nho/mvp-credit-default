@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Previsão de Inadimplência de Cartão</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Previsão de Inadimplência de Cartão de Crédito</h1>
+    <p>Informe o perfil e o histórico de seis meses do cliente para estimar se ele ficará inadimplente no próximo mês.</p>
+  </header>
+
+  <main>
+    <div class="exemplos">
+      <span>Preencher com exemplo:</span>
+      <button type="button" class="secundario" data-exemplo="adimplente">Cliente em dia</button>
+      <button type="button" class="secundario" data-exemplo="inadimplente">Cliente com atrasos</button>
+    </div>
+
+    <form id="form-cliente" novalidate>
+      <fieldset>
+        <legend>Perfil do cliente</legend>
+        <div class="grade grade-3">
+          <label>Limite de crédito (NT$)
+            <input type="number" name="LIMIT_BAL" min="1000" max="10000000" step="1000" required>
+          </label>
+          <label>Escolaridade
+            <select name="EDUCATION" required>
+              <option value="1">Pós-graduação</option>
+              <option value="2" selected>Universidade</option>
+              <option value="3">Ensino médio</option>
+              <option value="4">Outros</option>
+            </select>
+          </label>
+          <label>Idade
+            <input type="number" name="AGE" min="18" max="100" required>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Situação de pagamento</legend>
+        <p class="dica">Mês mais recente à esquerda.</p>
+        <div class="grade grade-6" id="grupo-pay"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Valor da fatura (NT$)</legend>
+        <div class="grade grade-6" id="grupo-bill"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Valor pago (NT$)</legend>
+        <div class="grade grade-6" id="grupo-payamt"></div>
+      </fieldset>
+
+      <div class="acoes">
+        <button type="submit" id="btn-prever">Prever</button>
+        <button type="reset" class="secundario">Limpar</button>
+      </div>
+    </form>
+
+    <section id="resultado" class="resultado oculto" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    MVP — Engenharia de Sistemas de Software Inteligentes · PUC-Rio · Modelo SVM treinado no dataset UCI <em>Default of Credit Card Clients</em>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
